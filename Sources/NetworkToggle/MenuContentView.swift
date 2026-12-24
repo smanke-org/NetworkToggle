@@ -427,6 +427,7 @@ struct MenuContentView: View {
                 SettingsWindow.shared.show()
             }
             MenuRowButton(title: "About NetworkToggle", systemImage: "info.circle") {
+                AppPresence.willShowWindow()
                 NSApp.activate(ignoringOtherApps: true)
                 AppInfo.showAbout()
             }

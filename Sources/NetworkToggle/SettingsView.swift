@@ -66,6 +66,11 @@ struct SettingsView: View {
             Section("Dock and menu bar") {
                 Toggle("Show in Dock", isOn: $settings.showInDock)
                     .help("Adds a Dock icon whose right-click menu opens Settings.")
+                if !settings.showInDock {
+                    Text(AppPresence.dockNote)
+                        .font(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 Toggle("Show in menu bar", isOn: $settings.showInMenuBar)
                 Toggle("Show the connection name", isOn: $settings.showNameInMenuBar)
                     .disabled(!settings.showInMenuBar)

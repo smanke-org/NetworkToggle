@@ -62,6 +62,7 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
             window.center()
             self.window = window
         }
+        AppPresence.willShowWindow()
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)
         // After an update whose notes weren't seen yet.
@@ -102,6 +103,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     static var onURL: ((URL) -> Void)?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        AppPresence.followWindows()
         #if DEBUG
         // An agent CLI test copy (APP_STORE) runs with no Dock icon or menu bar item at all.
         if AgentSocket.isTestRun {
